@@ -176,7 +176,7 @@ const typescript: OxlintRuleGroup = {
       settings: ["error", { allow: [] }],
     },
     "typescript/no-misused-promises": {
-      settings: ["error", { checksConditionals: true, checksSpreads: true, checksVoidReturn: true }],
+      settings: ["error", { checksConditionals: { flagUnions: "all" }, checksSpreads: true, checksVoidReturn: true }],
     },
     "typescript/no-mixed-enums": {
       settings: "error",

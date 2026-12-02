@@ -1511,7 +1511,7 @@ No rules were set for this group's category.
 ##### Settings
 
 ```json
-{ "checksConditionals": true, "checksSpreads": true, "checksVoidReturn": true }
+{ "checksConditionals": { "flagUnions": "all" }, "checksSpreads": true, "checksVoidReturn": true }
 ```
 
 #### [🛑 typescript/no-mixed-enums](https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-mixed-enums)
