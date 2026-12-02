@@ -1148,6 +1148,8 @@ No rules were set for this group's category.
 { "enableFixer": true }
 ```
 
+#### [🛑 jsdoc/require-template-description](https://oxc.rs/docs/guide/usage/linter/rules/jsdoc/require-template-description)
+
 #### [🛑 jsdoc/require-throws-description](https://oxc.rs/docs/guide/usage/linter/rules/jsdoc/require-throws-description)
 
 #### [🛑 jsdoc/require-yields-description](https://oxc.rs/docs/guide/usage/linter/rules/jsdoc/require-yields-description)
