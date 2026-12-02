@@ -362,7 +362,7 @@ const eslint: OxlintRuleGroup = {
       settings: "error",
     },
     "no-redeclare": {
-      settings: ["error", { builtinGlobals: true }],
+      settings: ["error", { builtinGlobals: true, ignoreDeclarationMerge: false }],
       override: {
         files: allTypeScriptFilesHandledByTypeScript,
         settings: "off",
