@@ -19,6 +19,8 @@ Category definitions:
 | Formatting behavior changes               | Split by subject (Markdown, JSDoc, comments and JS/TS layout, CSS/YAML/GraphQL and so on); relate each item to our settings in `src/oxfmt/settings.ts` |
 | Bundled Prettier and CLI behavior         | Prettier version bumps, config discovery and CLI changes                                                                                               |
 
+PR links: draft them as full `[#{pr}](https://github.com/oxc-project/oxc/pull/{pr})` URLs, as below. If the body is over GitHub's 65,536-character limit, step 7 of the skill swaps every PR link for `oxc-project/oxc#{pr}` and adds the PR link note below the "Sources" paragraph. Leave the note out when the body uses full URLs.
+
 Release link per version: use the tags and links from the script's "Releases in range" section. They're the combined `apps_v<oxlint version>` tag when oxlint and oxfmt shipped together, otherwise `oxlint_v<version>` / `oxfmt_v<version>`. Mark each release that's newer than our `devDependencies` with "(not in devDependencies yet)".
 
 ```markdown
@@ -36,6 +38,8 @@ To refresh it, ask Claude to use the `oxc-peer-tracker` skill (`.claude/skills/o
 | oxfmt   | `{range}`          | `{version}`       | `{version}`    | {release links}  |
 
 Sources: the GitHub release notes above, plus the `apps/oxlint`, `apps/oxfmt`, `crates/oxc_linter` and `crates/oxc_formatter*` changelogs in `oxc-project/oxc`, and `scripts/oxc-version-diff.ts`. The script compares the rule catalog (`oxlint --rules`) and both packages' `configuration_schema.json` between the peer-floor and latest versions.
+
+{Only when PR links use the short form:} PR links use the short `oxc-project/oxc#<n>` form, which still links to oxc's pull requests, because full URLs would push this body past GitHub's 65,536-character limit.
 
 Items are marked **(we enable)** when the rule is turned on by our config, either explicitly in `src/oxlint/rules/*.ts` or through the `correctness` category.
 

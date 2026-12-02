@@ -22,7 +22,7 @@ This skill also runs as a scheduled Claude Code Routine in a cloud session, with
 
 ## 1. Find the tracking issue
 
-List the open issues in `bachman-dev/oxc-config` (GitHub MCP `list_issues` with `state: "OPEN"`) and pick the one whose body contains the marker `<!-- oxc-peer-tracker -->`. Don't use issue search for this, because GitHub search doesn't index HTML comments. If none has it, fall back to the title "Track oxlint/oxfmt changes between peerDependencies and the latest releases", or the older "Track oxlint/oxfmt changes between peerDependencies and devDependencies". Read the full current body, since checked boxes and human notes must survive the refresh (see step 5). If no issue exists, create one with that title in step 7.
+List the open issues in `bachman-dev/oxc-config` (GitHub MCP `list_issues` with `state: "OPEN"`) and pick the one whose body contains the marker `<!-- oxc-peer-tracker -->`. Don't use issue search for this, because GitHub search doesn't index HTML comments. If none has it, fall back to the title "Track oxlint/oxfmt changes between peerDependencies and the latest releases", or the older "Track oxlint/oxfmt changes between peerDependencies and devDependencies". Read the full current body, since checked boxes and human notes must survive the refresh (see step 5). If no issue exists, create one with that title in step 8.
 
 After step 2, compare the issue's version table with the report's. If the `peerDependencies` ranges and latest releases match for both tools, the release range hasn't changed, so the items can't have either. Skip steps 3 and 4 except for the baseline and CI preview in step 4, then update only "Last updated", the `devDependencies` column, the "(not in devDependencies yet)" markers in the releases column, the baseline and the CI preview. If the CI preview turns up a new failure, add it as step 4 describes. Leave every item as it is.
 
@@ -103,10 +103,31 @@ Follow `references/issue-template.md` exactly. It has the section order, the cat
 - Item format: **bold lead naming the rule or setting**, then (version, [#PR](https://github.com/oxc-project/oxc/pull/PR)), then one or two sentences on what changed and how it affects us. End with a "Decide whether …" or "Check …" action when there's something to do.
 - Add **(we enable)** only when the script's status section says the rule is configured or on through `correctness`.
 - Cite only versions and PR numbers you actually saw in the release notes or changelogs. For something found only in the catalog or schema diff, say "(found in the rule catalog diff, not in the release notes)" instead of a version.
-- PR links always use the full `https://github.com/oxc-project/oxc/pull/<n>` URL. A bare `#n` would point at this repository.
+- Draft PR links as full `[#<n>](https://github.com/oxc-project/oxc/pull/<n>)` URLs. A bare `#n` would point at this repository. If the existing issue already uses the shorter `oxc-project/oxc#<n>` form, convert those links back to full URLs in the draft; step 7 decides whether the body needs the shorter form.
 - Use US English and plain, factual sentences. Don't speculate about impact you haven't checked.
 - The body must start with the `<!-- oxc-peer-tracker -->` marker and end with the Claude Code attribution footer.
 
-## 7. Publish
+Write the draft to a file (in the scratchpad directory if there is one) so step 7 can measure it and publish it.
 
-Update the issue body in place, or create the issue if none exists. Use the GitHub MCP `issue_write` tool (`method: "update"`) or `gh issue edit <n> --body-file <file>`. If the issue still has the older title, change it to the template's title in the same update. Don't post a comment for each refresh; the body is the record. Afterwards, tell the user what changed since the previous version of the body: items added, items dropped because the peer floor moved, anything that newly needs a decision, and any CI preview failures. When running unattended, put this summary in your final message, together with a link to the issue and any source you couldn't reach. Say "No changes" if only the date and baseline moved.
+## 7. Fit the body within GitHub's size limit
+
+GitHub rejects an issue body longer than 65,536 characters with a "Body is too long" error. The REST API docs don't state this limit, but the API enforces it. When the release range is wide, full PR URLs alone can push the body over the limit. Measure the draft in UTF-8 bytes, where `$body` is the draft file from step 6. A byte count is never smaller than the character count, so staying at or under 65,536 bytes fits the limit however GitHub counts:
+
+```sh
+wc -c < "$body"
+```
+
+If the count is 65,536 or less, publish the draft as it is. Otherwise:
+
+1. Replace every PR link `[#<n>](https://github.com/oxc-project/oxc/pull/<n>)` with `oxc-project/oxc#<n>`. GitHub links this form to the oxc pull request, and it's about 35 characters shorter per link. Change all PR links, not just some, so the body stays consistent. Release links in the version table stay as full URLs.
+
+   ```sh
+   sed -E -i 's|\[#([0-9]+)\]\(https://github\.com/oxc-project/oxc/pull/\1\)|oxc-project/oxc#\1|g' "$body"
+   ```
+
+2. Add the PR link note from the template below the "Sources" paragraph, so readers know why the links are short.
+3. Measure again. If it's still over 65,536, shorten "FYI only" items to their bold lead, version and PR link, then measure again. Don't drop items or human notes to make the body fit. If it still doesn't fit, don't publish. Leave the issue as it is and say in your summary how long the body is and which sections are largest.
+
+## 8. Publish
+
+Update the issue body in place, or create the issue if none exists. Use the GitHub MCP `issue_write` tool (`method: "update"`) or `gh issue edit <n> --body-file <file>`, with the body file from step 7. If the issue still has the older title, change it to the template's title in the same update. Don't post a comment for each refresh; the body is the record. Afterwards, tell the user what changed since the previous version of the body: items added, items dropped because the peer floor moved, anything that newly needs a decision, and any CI preview failures. If step 7 switched to the shorter PR links, say so and give the body's length before and after. When running unattended, put this summary in your final message, together with a link to the issue and any source you couldn't reach. Say "No changes" if only the date and baseline moved.
