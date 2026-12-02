@@ -75,6 +75,9 @@ const jsdoc: OxlintRuleGroup = {
     "jsdoc/no-blank-blocks": {
       settings: ["error", { enableFixer: true }],
     },
+    "jsdoc/require-template-description": {
+      settings: "error",
+    },
     "jsdoc/require-throws-description": {
       settings: "error",
     },
