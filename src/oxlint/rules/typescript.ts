@@ -64,6 +64,9 @@ const typescript: OxlintRuleGroup = {
     "typescript/no-unnecessary-type-parameters": {
       settings: "error",
     },
+    "typescript/no-unsafe-class-instance-assignment": {
+      settings: "error",
+    },
     "typescript/no-unsafe-enum-assignment": {
       settings: "error",
     },
