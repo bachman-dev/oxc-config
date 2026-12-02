@@ -526,7 +526,7 @@ These settings apply to all lintable files except Astro components when `uiFrame
 These settings apply to all lintable files except all TypeScript files, as this is checked by the TypeScript compiler itself.
 
 ```json
-{ "builtinGlobals": true }
+{ "builtinGlobals": true, "ignoreDeclarationMerge": false }
 ```
 
 #### [🛑 no-self-compare](https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-self-compare)
