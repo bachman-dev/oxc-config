@@ -1096,16 +1096,16 @@ No rules were set for this group's category.
 
 ```json
 {
-  "checkConstructors": false,
+  "checkConstructors": true,
   "checkDestructured": true,
   "checkDestructuredRoots": true,
-  "checkGetters": true,
+  "checkGetters": false,
   "checkRestProperty": false,
-  "checkSetters": true,
+  "checkSetters": false,
   "checkTypesPattern": "^(?:[oO]bject|[aA]rray|PlainObject|Generic(?:Object|Array))$",
   "exemptedBy": ["inheritdoc"],
   "ignoreWhenAllParamsMissing": false,
-  "interfaceExemptsParamsCheck": false,
+  "interfaceExemptsParamsCheck": true,
   "useDefaultObjectProperties": false
 }
 ```
