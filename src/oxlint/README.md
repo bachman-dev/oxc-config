@@ -1140,12 +1140,52 @@ No rules were set for this group's category.
 
 ### Style
 
+#### [🛑 jsdoc/no-bad-blocks](https://oxc.rs/docs/guide/usage/linter/rules/jsdoc/no-bad-blocks)
+
+##### Settings
+
+```json
+{
+  "ignore": [
+    "ts-check",
+    "ts-expect-error",
+    "ts-ignore",
+    "ts-nocheck",
+    "license",
+    "license-end",
+    "licstart",
+    "licend",
+    "source",
+    "__PURE__",
+    "__NO_SIDE_EFFECTS__",
+    "vite-ignore"
+  ],
+  "preventAllMultiAsteriskBlocks": false
+}
+```
+
 #### [🛑 jsdoc/no-blank-blocks](https://oxc.rs/docs/guide/usage/linter/rules/jsdoc/no-blank-blocks)
 
 ##### Settings
 
 ```json
 { "enableFixer": true }
+```
+
+#### [🛑 jsdoc/require-asterisk-prefix](https://oxc.rs/docs/guide/usage/linter/rules/jsdoc/require-asterisk-prefix)
+
+##### Settings
+
+```json
+"always"
+```
+
+#### [🛑 jsdoc/require-hyphen-before-param-description](https://oxc.rs/docs/guide/usage/linter/rules/jsdoc/require-hyphen-before-param-description)
+
+##### Settings
+
+```json
+"always"
 ```
 
 #### [🛑 jsdoc/require-template-description](https://oxc.rs/docs/guide/usage/linter/rules/jsdoc/require-template-description)
