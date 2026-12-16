@@ -16,6 +16,11 @@ export interface OxfmtConfigOptions {
 
 export interface OxfmtUiFrameworkMetadata {
   name: string;
+  description: string;
+  files: {
+    description: string;
+    globs: [first: string, ...rest: string[]];
+  };
   settings: Partial<OxfmtConfigMetaData>;
   admonishments?: [first: Admonishment, ...rest: Admonishment[]];
 }
