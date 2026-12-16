@@ -1,3 +1,5 @@
+import type { AstroConfig } from "oxfmt";
+
 import type { UiFramework } from "../types.ts";
 import type { OxfmtUiFrameworkMetadata } from "./types.ts";
 
@@ -15,7 +17,7 @@ const astro: OxfmtUiFrameworkMetadata = {
         allowShorthand: true,
         compressHTML: "jsx",
         skipFrontmatter: false,
-      },
+      } satisfies Required<AstroConfig>,
       explanation: [
         "`allowShorthand: true` mirrors the `object-shorthand` oxlint rule, so `{title}` is preferred over `title={title}`",
         '`compressHTML: "jsx"` is oxfmt\'s default; change it if your project changes Astro\'s own `compressHTML` setting. Under `"jsx"` the template is laid out as JSX, so `jsxSingleQuote` applies to it; under `"html"` or `"none"` it\'s laid out as HTML, and `htmlWhitespaceSensitivity` applies instead',

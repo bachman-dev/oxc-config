@@ -1,3 +1,5 @@
+import type { JsdocConfig } from "oxfmt";
+
 import type { OxfmtConfigMetaData } from "./types.ts";
 
 const settings: OxfmtConfigMetaData = {
@@ -74,7 +76,7 @@ const settings: OxfmtConfigMetaData = {
       preferCodeFences: true,
       separateReturnsFromParam: false,
       separateTagGroups: false,
-    },
+    } satisfies Required<JsdocConfig>,
     explanation: [
       "`addDefaultToDescription: false` as default values belong in the function signature; the `jsdoc/no-defaults` oxlint rule bans the `[name=default]` syntax this option reads from",
       "`bracketSpacing: false` keeps parameter specifications compact",
