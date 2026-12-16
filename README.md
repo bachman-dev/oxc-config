@@ -44,7 +44,7 @@ import { defineConfig } from "oxfmt";
 export default defineConfig(bachmanDev());
 ```
 
-For a project built with a UI framework, pass the framework's name in the `uiFrameworks` option to turn on its formatting settings. Only `astro` is supported for now; Astro also needs the `@astrojs/compiler-rs` package installed for oxfmt to format `.astro` files.
+For a project built with a UI framework, pass the framework's name in the `uiFrameworks` option to apply our formatting settings to that framework's files. Only `astro` is supported for now. Oxfmt formats `.astro` files either way; listing `astro` adds an override with our preferred Astro options. ` ```astro ` code blocks in MDX are left alone unless you turn them on yourself, which also needs the `@astrojs/compiler-rs` package installed (see the [`astro` setting](./src/oxfmt/README.md#astro)).
 
 ```ts
 import bachmanDev from "@bachman-dev/oxc-config/oxfmt";

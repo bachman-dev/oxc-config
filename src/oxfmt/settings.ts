@@ -1,3 +1,5 @@
+import type { JsdocConfig } from "oxfmt";
+
 import type { OxfmtConfigMetaData } from "./types.ts";
 
 const settings: OxfmtConfigMetaData = {
@@ -11,8 +13,16 @@ const settings: OxfmtConfigMetaData = {
   },
   astro: {
     setting: false,
-    explanation:
-      "Only Astro projects need this, so it's turned on by including `astro` in the `uiFrameworks` option (see UI Frameworks below)",
+    explanation: [
+      "Oxfmt always formats `.astro` files; with `false` they're formatted with oxfmt's default Astro options, and Astro projects get our preferred options by including `astro` in the `uiFrameworks` option (see UI Frameworks below)",
+      "`false` also leaves ` ```astro ` code blocks in MDX alone. Formatting those goes through `prettier-plugin-astro`, which needs the `@astrojs/compiler-rs` package installed, and once they're turned on every `.mdx` file fails to format without that package, even one without an Astro code block",
+    ],
+    admonishments: [
+      {
+        type: "tip",
+        text: "To format ` ```astro ` code blocks in MDX, install `@astrojs/compiler-rs` in your project and set `astro` to `true` or an object of Astro options in a configuration object passed to the method (see installation instructions). Object fields are merged over the Astro UI framework's options for Astro components.",
+      },
+    ],
   },
   bracketSameLine: {
     setting: false,
@@ -66,7 +76,7 @@ const settings: OxfmtConfigMetaData = {
       preferCodeFences: true,
       separateReturnsFromParam: false,
       separateTagGroups: false,
-    },
+    } satisfies Required<JsdocConfig>,
     explanation: [
       "`addDefaultToDescription: false` as default values belong in the function signature; the `jsdoc/no-defaults` oxlint rule bans the `[name=default]` syntax this option reads from",
       "`bracketSpacing: false` keeps parameter specifications compact",
@@ -100,7 +110,7 @@ const settings: OxfmtConfigMetaData = {
     admonishments: [
       {
         type: "tip",
-        text: "You can specify project-specific overrides by passing this option as part of your own configuration object (see installation instructions).",
+        text: "You can specify project-specific overrides by passing this option as part of your own configuration object (see installation instructions). They're added after any overrides from the `uiFrameworks` option, so yours win for the files they share.",
       },
     ],
   },

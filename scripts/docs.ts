@@ -361,14 +361,18 @@ for (const [key, value] of Object.entries(settings)) {
 
 readmeMarkdown += header(heading.one, "UI Frameworks");
 readmeMarkdown += paragraph(
-  'These settings are only applied when the framework is listed in the `uiFrameworks` option, passed as the first parameter to `bachmanDev` (eg `bachmanDev({ uiFrameworks: ["astro"] })`). Anything in the configuration object you pass as the second parameter still takes precedence.',
+  "These settings are only applied when the framework is listed in the `uiFrameworks` option, passed as the first parameter to `bachmanDev` (eg `bachmanDev({ uiFrameworks: [\"astro\"] })`). They're added as an override for that framework's files. Anything in the configuration object you pass as the second parameter still takes precedence: an option you set to an object at the top level is merged over the framework's, and any overrides you pass in yourself are applied after the framework's.",
 );
 
 for (const [key, framework] of Object.entries(oxfmtUiFrameworks)) {
   readmeMarkdown += header(heading.two, `${framework.name} (\`${key}\`)`);
+  readmeMarkdown += paragraph(framework.description);
   if (Array.isArray(framework.admonishments)) {
     readmeMarkdown += admonish(framework.admonishments);
   }
+  readmeMarkdown += paragraph(
+    `The override applies to ${framework.files.description}: ${framework.files.globs.map((glob) => `\`${glob}\``).join(", ")}.`,
+  );
   for (const [settingKey, value] of Object.entries(framework.settings)) {
     readmeMarkdown += header(heading.three, link(settingKey, getOxfmtSettingUrl(settingKey)));
     readmeMarkdown += header(heading.four, "Setting");

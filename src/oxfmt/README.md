@@ -37,9 +37,13 @@ Generally set on a per-project basis
 false
 ```
 
-### Explanation
+### Explanations
 
-Only Astro projects need this, so it's turned on by including `astro` in the `uiFrameworks` option (see UI Frameworks below)
+- Oxfmt always formats `.astro` files; with `false` they're formatted with oxfmt's default Astro options, and Astro projects get our preferred options by including `astro` in the `uiFrameworks` option (see UI Frameworks below)
+- `false` also leaves ` ```astro ` code blocks in MDX alone. Formatting those goes through `prettier-plugin-astro`, which needs the `@astrojs/compiler-rs` package installed, and once they're turned on every `.mdx` file fails to format without that package, even one without an Astro code block
+
+> [!TIP]
+> To format ` ```astro ` code blocks in MDX, install `@astrojs/compiler-rs` in your project and set `astro` to `true` or an object of Astro options in a configuration object passed to the method (see installation instructions). Object fields are merged over the Astro UI framework's options for Astro components.
 
 ## [bracketSameLine](https://oxc.rs/docs/guide/usage/formatter/config-file-reference.html#bracketSameLine)
 
@@ -213,7 +217,7 @@ Allows for multi-line objects when intended to be human-readable
 Overrides are usually set at the project level
 
 > [!TIP]
-> You can specify project-specific overrides by passing this option as part of your own configuration object (see installation instructions).
+> You can specify project-specific overrides by passing this option as part of your own configuration object (see installation instructions). They're added after any overrides from the `uiFrameworks` option, so yours win for the files they share.
 
 ## [printWidth](https://oxc.rs/docs/guide/usage/formatter/config-file-reference.html#printWidth)
 
@@ -427,12 +431,16 @@ Keeping consistency with other HTML-esque attributes
 
 # UI Frameworks
 
-These settings are only applied when the framework is listed in the `uiFrameworks` option, passed as the first parameter to `bachmanDev` (eg `bachmanDev({ uiFrameworks: ["astro"] })`). Anything in the configuration object you pass as the second parameter still takes precedence.
+These settings are only applied when the framework is listed in the `uiFrameworks` option, passed as the first parameter to `bachmanDev` (eg `bachmanDev({ uiFrameworks: ["astro"] })`). They're added as an override for that framework's files. Anything in the configuration object you pass as the second parameter still takes precedence: an option you set to an object at the top level is merged over the framework's, and any overrides you pass in yourself are applied after the framework's.
 
 ## Astro (`astro`)
 
-> [!IMPORTANT]
-> Oxfmt formats Astro components with `prettier-plugin-astro`, which needs the `@astrojs/compiler-rs` package installed in your project; formatting `.astro` files fails without it.
+Oxfmt formats Astro components out of the box, whether or not `astro` is listed; listing it applies our preferred Astro options to them.
+
+> [!NOTE]
+> These options are only applied to Astro components; ` ```astro ` code blocks in MDX are left alone (see the [astro](#astro) setting above for why, and how to turn them on).
+
+The override applies to Astro components: `**/*.astro`.
 
 ### [astro](https://oxc.rs/docs/guide/usage/formatter/config-file-reference.html#astro)
 
@@ -445,5 +453,5 @@ These settings are only applied when the framework is listed in the `uiFramework
 #### Explanations
 
 - `allowShorthand: true` mirrors the `object-shorthand` oxlint rule, so `{title}` is preferred over `title={title}`
-- `compressHTML: "jsx"` is oxfmt's default; change it if your project changes Astro's own `compressHTML` setting
+- `compressHTML: "jsx"` is oxfmt's default; change it if your project changes Astro's own `compressHTML` setting. Under `"jsx"` the template is laid out as JSX, so `jsxSingleQuote` applies to it; under `"html"` or `"none"` it's laid out as HTML, and `htmlWhitespaceSensitivity` applies instead
 - `skipFrontmatter: false` so the frontmatter is formatted like any other TypeScript

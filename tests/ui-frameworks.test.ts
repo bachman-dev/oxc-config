@@ -14,6 +14,7 @@ import bachmanDevConfig from "../src/oxlint/index.ts";
 vi.setConfig({ testTimeout: 10_000 });
 
 const OXLINT_DIRECTORY = path.dirname(createRequire(import.meta.url).resolve("oxlint/package.json"));
+const OXFMT_DIRECTORY = path.dirname(createRequire(import.meta.url).resolve("oxfmt/package.json"));
 
 const ASTRO_GLOB = "**/*.astro";
 
@@ -87,6 +88,39 @@ function getAstroRuleNames(config: OxlintConfig): string[] {
   return findAstroOverrides(config).flatMap((override) => Object.keys(override.rules ?? {}));
 }
 
+// The attribute is written out in full so the Astro options' `allowShorthand: true` has something to change
+const UNFORMATTED_ASTRO_COMPONENT = `---
+const {title}=Astro.props
+---
+<h1 title={title}>{title}</h1>
+`;
+
+// An MDX page with an Astro code block; `@astrojs/compiler-rs` isn't installed here, so oxfmt can only format it if
+// Astro code blocks in MDX are left off
+const MDX_PAGE = `# Heading
+
+\`\`\`astro
+<h1 title={title}>{title}</h1>
+\`\`\`
+`;
+
+// Runs oxfmt over a component and an MDX page, and returns the component as formatted
+async function formatAstroProject(config: object): Promise<string> {
+  const directory = await fsPromises.mkdtemp(path.join(tmpdir(), "oxc-config-astro-"));
+  try {
+    const configPath = path.join(directory, ".oxfmtrc.json");
+    const componentPath = path.join(directory, "Heading.astro");
+    await fsPromises.writeFile(configPath, JSON.stringify(config), "utf8");
+    await fsPromises.writeFile(componentPath, UNFORMATTED_ASTRO_COMPONENT, "utf8");
+    await fsPromises.writeFile(path.join(directory, "page.mdx"), MDX_PAGE, "utf8");
+    const oxfmtBin = path.join(OXFMT_DIRECTORY, "bin", "oxfmt");
+    execFileSync(process.execPath, [oxfmtBin, "--config", configPath, "--write", directory], { stdio: "pipe" });
+    return await fsPromises.readFile(componentPath, "utf8");
+  } finally {
+    await fsPromises.rm(directory, { force: true, recursive: true });
+  }
+}
+
 // Type-aware linting needs a tsconfig and tsgolint; the Astro override doesn't depend on either
 const NOT_TYPE_AWARE = { options: { typeAware: false, typeCheck: false } };
 
@@ -142,21 +176,53 @@ describe("oxlint uiFrameworks", () => {
 });
 
 describe("oxfmt uiFrameworks", () => {
-  it("leaves Astro formatting off by default", () => {
-    expect(bachmanDev().astro).toBe(false);
+  const ASTRO_OPTIONS = { allowShorthand: true, compressHTML: "jsx", skipFrontmatter: false };
+
+  it("leaves Astro code blocks in MDX off and adds no override by default", () => {
+    const config = bachmanDev();
+    expect(config.astro).toBe(false);
+    expect(config.overrides).toStrictEqual([]);
   });
 
-  it("turns on Astro formatting when astro is listed", () => {
-    expect(bachmanDev({ uiFrameworks: ["astro"] }).astro).toStrictEqual({
-      allowShorthand: true,
-      compressHTML: "jsx",
-      skipFrontmatter: false,
-    });
+  it("applies the Astro options to Astro components only when astro is listed", () => {
+    const config = bachmanDev({ uiFrameworks: ["astro"] });
+    expect(config.astro).toBe(false);
+    expect(config.overrides).toStrictEqual([{ files: ASTRO_GLOBS, options: { astro: ASTRO_OPTIONS } }]);
   });
 
-  it("lets the user's own astro setting win", () => {
-    expect(bachmanDev({ uiFrameworks: ["astro"] }, { astro: { skipFrontmatter: true } }).astro).toStrictEqual({
-      skipFrontmatter: true,
-    });
+  it("adds the Astro override once when astro is listed twice", () => {
+    expect(bachmanDev({ uiFrameworks: ["astro", "astro"] }).overrides).toHaveLength(1);
+  });
+
+  it("merges the user's own astro object over the Astro options", () => {
+    const config = bachmanDev({ uiFrameworks: ["astro"] }, { astro: { skipFrontmatter: true } });
+    expect(config.astro).toStrictEqual({ skipFrontmatter: true });
+    expect(config.overrides).toStrictEqual([
+      { files: ASTRO_GLOBS, options: { astro: { ...ASTRO_OPTIONS, skipFrontmatter: true } } },
+    ]);
+  });
+
+  it("keeps the Astro options when the user turns on Astro code blocks in MDX with true", () => {
+    const config = bachmanDev({ uiFrameworks: ["astro"] }, { astro: true });
+    expect(config.astro).toBe(true);
+    expect(config.overrides).toStrictEqual([{ files: ASTRO_GLOBS, options: { astro: ASTRO_OPTIONS } }]);
+  });
+
+  it("formats a component with oxfmt's defaults without the Astro override", async () => {
+    expect.assertions(1);
+    await expect(formatAstroProject(bachmanDev())).resolves.toContain("<h1 title={title}>");
+  });
+
+  it("formats a component with the Astro options, and MDX without the Astro compiler, with the Astro override", async () => {
+    expect.assertions(1);
+    await expect(formatAstroProject(bachmanDev({ uiFrameworks: ["astro"] }))).resolves.toContain("<h1 {title}>");
+  });
+
+  it("applies the user's own overrides after the Astro override", () => {
+    const userOverride = { files: ["**/*.md"], options: { proseWrap: "always" as const } };
+    expect(bachmanDev({ uiFrameworks: ["astro"] }, { overrides: [userOverride] }).overrides).toStrictEqual([
+      { files: ASTRO_GLOBS, options: { astro: ASTRO_OPTIONS } },
+      userOverride,
+    ]);
   });
 });
