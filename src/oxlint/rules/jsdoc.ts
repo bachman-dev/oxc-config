@@ -72,8 +72,36 @@ const jsdoc: OxlintRuleGroup = {
     },
   },
   style: {
+    "jsdoc/no-bad-blocks": {
+      settings: [
+        "error",
+        {
+          ignore: [
+            "ts-check",
+            "ts-expect-error",
+            "ts-ignore",
+            "ts-nocheck",
+            "license",
+            "license-end",
+            "licstart",
+            "licend",
+            "source",
+            "__PURE__",
+            "__NO_SIDE_EFFECTS__",
+            "vite-ignore",
+          ],
+          preventAllMultiAsteriskBlocks: false,
+        },
+      ],
+    },
     "jsdoc/no-blank-blocks": {
       settings: ["error", { enableFixer: true }],
+    },
+    "jsdoc/require-asterisk-prefix": {
+      settings: ["error", "always"],
+    },
+    "jsdoc/require-hyphen-before-param-description": {
+      settings: ["error", "always"],
     },
     "jsdoc/require-template-description": {
       settings: "error",
