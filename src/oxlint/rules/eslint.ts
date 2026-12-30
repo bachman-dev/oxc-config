@@ -311,7 +311,7 @@ const eslint: OxlintRuleGroup = {
       settings: ["error", { IIFEs: true, max: 1000, skipBlankLines: true, skipComments: true }],
     },
     "max-nested-callbacks": {
-      settings: ["error", { max: 10 }],
+      settings: ["error", { max: 10, checkConstructorCallCallbacks: false }],
     },
     "no-array-constructor": {
       settings: "error",
