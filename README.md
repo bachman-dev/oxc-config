@@ -44,7 +44,7 @@ import { defineConfig } from "oxfmt";
 export default defineConfig(bachmanDev());
 ```
 
-For a project built with a UI framework, pass the framework's name in the `uiFrameworks` option to apply our formatting settings to that framework's files. Only `astro` is supported for now. Oxfmt formats `.astro` files either way; listing `astro` adds an override with our preferred Astro options. ` ```astro ` code blocks in MDX are left alone unless you turn them on yourself, which also needs the `@astrojs/compiler-rs` package installed (see the [`astro` setting](./src/oxfmt/README.md#astro)).
+For a project built with a UI framework, pass the framework's name in the `uiFrameworks` option to apply our formatting settings to that framework's files. `astro` and `svelte` are supported for now. Oxfmt formats `.astro` and `.svelte` files either way; listing a framework adds an override with our preferred options for its files. ` ```astro ` and ` ```svelte ` code blocks in MDX are left alone unless you turn them on yourself, which also needs the `@astrojs/compiler-rs` or `svelte` package installed, respectively (see the [`astro`](./src/oxfmt/README.md#astro) and [`svelte`](./src/oxfmt/README.md#svelte) settings).
 
 ```ts
 import bachmanDev from "@bachman-dev/oxc-config/oxfmt";
@@ -80,7 +80,7 @@ import bachmanDevConfig from "@bachman-dev/oxc-config/oxlint";
 export default bachmanDevConfig({ vitest: false });
 ```
 
-If the project is built with a UI framework, list it in the `uiFrameworks` option to add an override that fits that framework's files. Only `astro` is supported for now. Leaving the option out (the default) adds nothing.
+If the project is built with a UI framework, list it in the `uiFrameworks` option to add an override that fits that framework's files. `astro` and `svelte` are supported for now. Leaving the option out (the default) adds nothing.
 
 ```ts
 import bachmanDevConfig from "@bachman-dev/oxc-config/oxlint";

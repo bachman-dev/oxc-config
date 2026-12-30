@@ -1,5 +1,5 @@
 import type { OxlintRuleGroupBuilder } from "../types.ts";
-import { astroComponentsPascalCase, testFiles } from "../utils.ts";
+import { testFiles, uiFrameworkComponentsPascalCase } from "../utils.ts";
 
 const unicorn: OxlintRuleGroupBuilder = () => {
   return {
@@ -347,7 +347,7 @@ const unicorn: OxlintRuleGroupBuilder = () => {
           },
         ],
         override: {
-          files: astroComponentsPascalCase,
+          files: uiFrameworkComponentsPascalCase,
           settings: [
             "error",
             {
