@@ -241,7 +241,7 @@ This rule throws a linting error except for all TypeScript files, as we use the 
 ##### Settings
 
 ```json
-{ "requireCatchParameter": true }
+{ "errorClassNames": [], "requireCatchParameter": true }
 ```
 
 ### Restriction
@@ -453,7 +453,7 @@ These settings apply to all lintable files except Astro components when `uiFrame
 ##### Settings
 
 ```json
-{ "max": 10, "checkConstructorCallCallbacks": false }
+{ "checkConstructorCallCallbacks": false, "max": 10 }
 ```
 
 #### [🛑 no-array-constructor](https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-array-constructor)

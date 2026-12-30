@@ -170,7 +170,7 @@ const eslint: OxlintRuleGroup = {
       settings: "error",
     },
     "preserve-caught-error": {
-      settings: ["error", { requireCatchParameter: true }],
+      settings: ["error", { errorClassNames: [], requireCatchParameter: true }],
     },
   },
   restriction: {
@@ -311,7 +311,7 @@ const eslint: OxlintRuleGroup = {
       settings: ["error", { IIFEs: true, max: 1000, skipBlankLines: true, skipComments: true }],
     },
     "max-nested-callbacks": {
-      settings: ["error", { max: 10, checkConstructorCallCallbacks: false }],
+      settings: ["error", { checkConstructorCallCallbacks: false, max: 10 }],
     },
     "no-array-constructor": {
       settings: "error",
