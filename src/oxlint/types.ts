@@ -16,7 +16,7 @@ export interface OxlintConfigOptions {
   oxc?: boolean;
   promise?: boolean;
   typescript?: boolean;
-  unicorm?: boolean;
+  unicorn?: boolean;
   vitest?: boolean | string[];
   uiFrameworks?: UiFramework[];
   /** Error classes for `preserve-caught-error` to check in addition to the built-in ones */

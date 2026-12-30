@@ -24,7 +24,7 @@ function buildBaseRuleGroups(options: OxlintConfigOptions): OxlintRuleGroup[] {
   if (typeof options.typescript === "undefined" || options.typescript) {
     baseRuleGroups.push(typescript(options));
   }
-  if (typeof options.unicorm === "undefined" || options.unicorm) {
+  if (typeof options.unicorn === "undefined" || options.unicorn) {
     baseRuleGroups.push(unicorn(options));
   }
   if (typeof options.vitest === "undefined" || options.vitest === true || Array.isArray(options.vitest)) {
@@ -41,7 +41,7 @@ export default function bachmanDevConfig(userOptions?: OxlintConfigOptions, over
     oxc: true,
     promise: true,
     typescript: true,
-    unicorm: true,
+    unicorn: true,
     vitest: true,
   };
   const config: OxlintConfig = {
