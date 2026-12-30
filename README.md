@@ -88,6 +88,17 @@ import bachmanDevConfig from "@bachman-dev/oxc-config/oxlint";
 export default bachmanDevConfig({ uiFrameworks: ["astro"] });
 ```
 
+If the project has its own error classes, list them in the `errorClassNames` option so the `preserve-caught-error` rule checks that they're given the caught error as their `cause`, just like the built-in error classes. A name alone means the class takes its options as the second argument, like `Error` does; if they're somewhere else, pass an object with the one-based `argumentPosition` instead.
+
+```ts
+import bachmanDevConfig from "@bachman-dev/oxc-config/oxlint";
+
+export default bachmanDevConfig({
+  // new AppError(message, { cause }) and new HttpError(status, message, { cause })
+  errorClassNames: ["AppError", { name: "HttpError", argumentPosition: 3 }],
+});
+```
+
 If the project needs a config change, you can override any oxlint settings by passing an override config as the second parameter.
 
 ```ts
@@ -98,7 +109,8 @@ export default bachmanDevConfig({ vitest: true }, { options: { typeAware: false,
 
 Both entry points re-export the config types they use, so you can name them without reaching for `oxlint` or `oxfmt`
 directly: `OxlintConfig` and `OxlintConfigOptions` from `@bachman-dev/oxc-config/oxlint`, and `OxfmtConfig` and
-`OxfmtConfigOptions` from `@bachman-dev/oxc-config/oxfmt`. Both also export `UiFramework`.
+`OxfmtConfigOptions` from `@bachman-dev/oxc-config/oxfmt`. Both also export `UiFramework`, and the oxlint entry
+point exports `ErrorClassName`.
 
 ```ts
 import bachmanDevConfig from "@bachman-dev/oxc-config/oxlint";

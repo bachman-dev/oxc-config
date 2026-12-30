@@ -7,28 +7,28 @@ import { buildOverrides, buildPlugins, buildRules } from "./utils.ts";
 function buildBaseRuleGroups(options: OxlintConfigOptions): OxlintRuleGroup[] {
   const baseRuleGroups: OxlintRuleGroup[] = [];
   if (typeof options.eslint === "undefined" || options.eslint) {
-    baseRuleGroups.push(eslint);
+    baseRuleGroups.push(eslint(options));
   }
   if (typeof options.import === "undefined" || options.import) {
-    baseRuleGroups.push(importRules);
+    baseRuleGroups.push(importRules(options));
   }
   if (typeof options.jsdoc === "undefined" || options.jsdoc) {
-    baseRuleGroups.push(jsdoc);
+    baseRuleGroups.push(jsdoc(options));
   }
   if (typeof options.oxc === "undefined" || options.oxc) {
-    baseRuleGroups.push(oxc);
+    baseRuleGroups.push(oxc(options));
   }
   if (typeof options.promise === "undefined" || options.promise) {
-    baseRuleGroups.push(promise);
+    baseRuleGroups.push(promise(options));
   }
   if (typeof options.typescript === "undefined" || options.typescript) {
-    baseRuleGroups.push(typescript);
+    baseRuleGroups.push(typescript(options));
   }
   if (typeof options.unicorm === "undefined" || options.unicorm) {
-    baseRuleGroups.push(unicorn);
+    baseRuleGroups.push(unicorn(options));
   }
   if (typeof options.vitest === "undefined" || options.vitest === true || Array.isArray(options.vitest)) {
-    baseRuleGroups.push(vitest);
+    baseRuleGroups.push(vitest(options));
   }
   return baseRuleGroups;
 }
@@ -117,5 +117,5 @@ export default function bachmanDevConfig(userOptions?: OxlintConfigOptions, over
 // bachmanDevConfig()` -- under pnpm, `oxlint` resolves through our own virtual store directory, which isn't
 // reachable from the consumer by a bare specifier -- and it errors with TS2883 instead.
 export type { OxlintConfig } from "oxlint";
-export type { OxlintConfigOptions } from "./types.ts";
+export type { ErrorClassName, OxlintConfigOptions } from "./types.ts";
 export type { UiFramework } from "../types.ts";
