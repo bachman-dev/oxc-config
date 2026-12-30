@@ -144,7 +144,7 @@ describe("oxlint uiFrameworks", () => {
   });
 
   it("leaves out rule overrides from plugins that are turned off", () => {
-    expect(getAstroRuleNames(bachmanDevConfig({ uiFrameworks: ["astro"], unicorm: false }))).not.toContain(
+    expect(getAstroRuleNames(bachmanDevConfig({ uiFrameworks: ["astro"], unicorn: false }))).not.toContain(
       "unicorn/filename-case",
     );
   });

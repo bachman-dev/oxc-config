@@ -450,7 +450,9 @@ readmeMarkdown += unorderedList([
   "🔲 Intentionally and Completely Disabled",
 ]);
 
-for (const group of Object.values(rules)) {
+for (const buildGroup of Object.values(rules)) {
+  // Document the settings used when no options are passed
+  const group = buildGroup({});
   readmeMarkdown += header(heading.two, group.name);
   readmeMarkdown += paragraph(group.description);
 

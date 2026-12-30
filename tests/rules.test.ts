@@ -6,7 +6,7 @@ import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 
 import { eslint, importRules, jsdoc, oxc, promise, typescript, unicorn, vitest } from "../src/oxlint/rules/index.ts";
-import type { OxlintRuleGroup } from "../src/oxlint/types.ts";
+import type { OxlintRuleGroup, OxlintRuleGroupBuilder } from "../src/oxlint/types.ts";
 
 vi.setConfig({ testTimeout: 100 });
 
@@ -15,15 +15,15 @@ const RULES_DIRECTORY = new URL("../src/oxlint/rules/", import.meta.url);
 const OXLINT_DIRECTORY = path.dirname(createRequire(import.meta.url).resolve("oxlint/package.json"));
 
 const RULE_GROUP_MODULES = [
-  { moduleName: "eslint", group: eslint },
-  { moduleName: "import", group: importRules },
-  { moduleName: "jsdoc", group: jsdoc },
-  { moduleName: "oxc", group: oxc },
-  { moduleName: "promise", group: promise },
-  { moduleName: "typescript", group: typescript },
-  { moduleName: "unicorn", group: unicorn },
-  { moduleName: "vitest", group: vitest },
-] as const satisfies { moduleName: string; group: OxlintRuleGroup }[];
+  { moduleName: "eslint", buildGroup: eslint },
+  { moduleName: "import", buildGroup: importRules },
+  { moduleName: "jsdoc", buildGroup: jsdoc },
+  { moduleName: "oxc", buildGroup: oxc },
+  { moduleName: "promise", buildGroup: promise },
+  { moduleName: "typescript", buildGroup: typescript },
+  { moduleName: "unicorn", buildGroup: unicorn },
+  { moduleName: "vitest", buildGroup: vitest },
+] as const satisfies { moduleName: string; buildGroup: OxlintRuleGroupBuilder }[];
 
 const RULE_CATEGORIES = [
   "correctness",
@@ -144,7 +144,8 @@ function readRuleCategories(): Map<string, string> {
 
 function collectRuleEntries(): RuleEntry[] {
   const entries: RuleEntry[] = [];
-  for (const { group } of RULE_GROUP_MODULES) {
+  for (const { buildGroup } of RULE_GROUP_MODULES) {
+    const group = buildGroup({});
     for (const category of RULE_CATEGORIES) {
       const metadata: Record<string, RuleMetadata | undefined> = group[category] ?? {};
       for (const [rule, ruleMetadata] of Object.entries(metadata)) {

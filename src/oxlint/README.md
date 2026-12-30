@@ -244,6 +244,9 @@ This rule throws a linting error except for all TypeScript files, as we use the 
 { "errorClassNames": [], "requireCatchParameter": true }
 ```
 
+> [!TIP]
+> Built-in error classes are always checked. To check your own as well, list them in the `errorClassNames` option (eg `bachmanDevConfig({ errorClassNames: ["AppError"] })`), and they'll be passed along to this rule.
+
 ### Restriction
 
 #### [🛑 class-methods-use-this](https://oxc.rs/docs/guide/usage/linter/rules/eslint/class-methods-use-this)
