@@ -374,12 +374,13 @@ Generally set on a per-project basis
 false
 ```
 
-### Explanation
+### Explanations
 
-Generally set on a per-project basis
+- Oxfmt always formats `.svelte` files; with `false` they're formatted with oxfmt's default Svelte options, and Svelte projects get our preferred options by including `svelte` in the `uiFrameworks` option (see UI Frameworks below)
+- `false` also leaves ` ```svelte ` code blocks in MDX alone. Formatting those goes through `prettier-plugin-svelte`, which needs the `svelte` package installed, and once they're turned on every `.mdx` file fails to format without that package, even one without a Svelte code block
 
-> [!IMPORTANT]
-> We generally don't use Svelte in any of our projects; it may be a mistake to enable this configuration.
+> [!TIP]
+> To format ` ```svelte ` code blocks in MDX, make sure `svelte` is installed in your project and set `svelte` to `true` or an object of Svelte options in a configuration object passed to the method (see installation instructions). Object fields are merged over the Svelte UI framework's options for Svelte components.
 
 ## [tabWidth](https://oxc.rs/docs/guide/usage/formatter/config-file-reference.html#tabWidth)
 
@@ -453,5 +454,28 @@ The override applies to Astro components: `**/*.astro`.
 #### Explanations
 
 - `allowShorthand: true` mirrors the `object-shorthand` oxlint rule, so `{title}` is preferred over `title={title}`
-- `compressHTML: "jsx"` is oxfmt's default; change it if your project changes Astro's own `compressHTML` setting. Under `"jsx"` the template is laid out as JSX, so `jsxSingleQuote` applies to it; under `"html"` or `"none"` it's laid out as HTML, and `htmlWhitespaceSensitivity` applies instead
+- `compressHTML: "jsx"` is oxfmt's default; change it if your project changes Astro's own `compressHTML` setting. Under `"jsx"` the template is laid out as JSX, so `jsxSingleQuote` applies to it; under `"html"` or `"none"` it's laid out as HTML. `htmlWhitespaceSensitivity` applies either way
 - `skipFrontmatter: false` so the frontmatter is formatted like any other TypeScript
+
+## Svelte (`svelte`)
+
+Oxfmt formats Svelte components out of the box, whether or not `svelte` is listed; listing it applies our preferred Svelte options to them. They currently match oxfmt's defaults, so listing it keeps them in place if those defaults ever change.
+
+> [!NOTE]
+> These options are only applied to Svelte components; ` ```svelte ` code blocks in MDX are left alone (see the [svelte](#svelte) setting above for why, and how to turn them on). `.svelte.js` and `.svelte.ts` modules are formatted like any other JavaScript or TypeScript file.
+
+The override applies to Svelte components: `**/*.svelte`.
+
+### [svelte](https://oxc.rs/docs/guide/usage/formatter/config-file-reference.html#svelte)
+
+#### Setting
+
+```json
+{ "allowShorthand": true, "indentScriptAndStyle": true, "sortOrder": "options-scripts-markup-styles" }
+```
+
+#### Explanations
+
+- `allowShorthand: true` mirrors the `object-shorthand` oxlint rule, so `{title}` is preferred over `title={title}`
+- `indentScriptAndStyle: true` indents the code inside `<script>` and `<style>` tags like the contents of any other tag
+- `sortOrder: "options-scripts-markup-styles"` keeps the sections of every component in the same order, with the code first, then the markup that uses it, then its styles

@@ -210,11 +210,14 @@ const settings: OxfmtConfigMetaData = {
   },
   svelte: {
     setting: false,
-    explanation: "Generally set on a per-project basis",
+    explanation: [
+      "Oxfmt always formats `.svelte` files; with `false` they're formatted with oxfmt's default Svelte options, and Svelte projects get our preferred options by including `svelte` in the `uiFrameworks` option (see UI Frameworks below)",
+      "`false` also leaves ` ```svelte ` code blocks in MDX alone. Formatting those goes through `prettier-plugin-svelte`, which needs the `svelte` package installed, and once they're turned on every `.mdx` file fails to format without that package, even one without a Svelte code block",
+    ],
     admonishments: [
       {
-        type: "important",
-        text: "We generally don't use Svelte in any of our projects; it may be a mistake to enable this configuration.",
+        type: "tip",
+        text: "To format ` ```svelte ` code blocks in MDX, make sure `svelte` is installed in your project and set `svelte` to `true` or an object of Svelte options in a configuration object passed to the method (see installation instructions). Object fields are merged over the Svelte UI framework's options for Svelte components.",
       },
     ],
   },

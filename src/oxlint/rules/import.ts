@@ -1,5 +1,5 @@
 import type { OxlintRuleGroupBuilder } from "../types.ts";
-import { typeScriptDeclarationFilesAndAstroComponents } from "../utils.ts";
+import { typeScriptDeclarationFilesAndUiFrameworkComponents } from "../utils.ts";
 
 const importRules: OxlintRuleGroupBuilder = () => {
   return {
@@ -50,7 +50,7 @@ const importRules: OxlintRuleGroupBuilder = () => {
       "import/unambiguous": {
         settings: "error",
         override: {
-          files: typeScriptDeclarationFilesAndAstroComponents,
+          files: typeScriptDeclarationFilesAndUiFrameworkComponents,
           settings: "off",
         },
       },

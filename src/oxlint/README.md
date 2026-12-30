@@ -62,6 +62,20 @@ The override applies to Astro components: `**/*.astro`.
 - `astro: true` -- Defines the `Astro` global that's available in component frontmatter
 - `browser: true` -- Defines browser globals such as `document` for the client-side code in `<script>` tags
 
+### Svelte (`svelte`)
+
+Oxlint lints the `<script>` tags of Svelte components out of the box.
+
+> [!NOTE]
+> Oxlint lints each `<script>` tag on its own, so in Svelte components `no-undef` warns about variables that are declared in `<script module>` and used in the other `<script>` tag, and about store subscriptions such as `$page`.
+
+The override applies to Svelte components and modules: `**/*.svelte`, `**/*.svelte.{js,ts}`.
+
+#### Environments
+
+- `svelte: true` -- Defines the runes, such as `$state` and `$props`, that are available without an import
+- `browser: true` -- Defines browser globals such as `document` for client-side code, such as in effects and event handlers
+
 ## Legend
 
 - 🛑 Throws a Linting Error for ALL Lintable Files
@@ -984,7 +998,7 @@ No rules have had their settings changed apart from the defaults provided by oxl
 
 #### [🛑📂🔲 import/unambiguous](https://oxc.rs/docs/guide/usage/linter/rules/import/unambiguous)
 
-This rule throws a linting error except for TypeScript declaration files, as ambient declarations (eg `declare module`) must not contain imports or exports, and Astro components when `uiFrameworks` includes `astro`, as Astro always treats their frontmatter and processed `<script>` tags as modules.
+This rule throws a linting error except for TypeScript declaration files, as ambient declarations (eg `declare module`) must not contain imports or exports, Astro components when `uiFrameworks` includes `astro`, as Astro always treats their frontmatter and processed `<script>` tags as modules, and Svelte components when `uiFrameworks` includes `svelte`, as Svelte always treats their `<script>` tags as modules.
 
 ### Perf
 
@@ -2185,7 +2199,7 @@ These are the default settings applied to most lintable files.
 }
 ```
 
-These settings apply only to Astro components when `uiFrameworks` includes `astro`, as components are conventionally named in PascalCase (eg `Layout.astro`), while pages stay in kebab-case since their names become URLs.
+These settings apply only to Astro components when `uiFrameworks` includes `astro`, and Svelte components when it includes `svelte`, as components are conventionally named in PascalCase (eg `Layout.astro` or `Button.svelte`), while Astro pages stay in kebab-case since their names become URLs, and SvelteKit route files have fixed lowercase names (eg `+page.svelte`).
 
 ```json
 {

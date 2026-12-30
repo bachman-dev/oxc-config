@@ -58,6 +58,7 @@ function usesUiFramework(config: OxlintConfigOptions, framework: UiFramework): b
 }
 
 const ASTRO_GLOBS = ["**/*.astro"];
+const SVELTE_GLOBS = ["**/*.svelte"];
 
 export function buildPlugins(baseRuleGroups: OxlintRuleGroup[], overrides?: OxlintConfig): LintPlugin[] {
   if (typeof overrides === "object" && Array.isArray(overrides.plugins)) {
@@ -137,10 +138,14 @@ export const allTypeScriptFilesDefaultCase: OverrideGlobSet = {
   globs: () => ["**/*.{ts,tsx,cts,mts}"],
 };
 
-export const typeScriptDeclarationFilesAndAstroComponents: OverrideGlobSet = {
+export const typeScriptDeclarationFilesAndUiFrameworkComponents: OverrideGlobSet = {
   description:
-    "TypeScript declaration files, as ambient declarations (eg `declare module`) must not contain imports or exports, and Astro components when `uiFrameworks` includes `astro`, as Astro always treats their frontmatter and processed `<script>` tags as modules",
-  globs: (config) => ["**/*.d.{ts,cts,mts}", ...(usesUiFramework(config, "astro") ? ASTRO_GLOBS : [])],
+    "TypeScript declaration files, as ambient declarations (eg `declare module`) must not contain imports or exports, Astro components when `uiFrameworks` includes `astro`, as Astro always treats their frontmatter and processed `<script>` tags as modules, and Svelte components when `uiFrameworks` includes `svelte`, as Svelte always treats their `<script>` tags as modules",
+  globs: (config) => [
+    "**/*.d.{ts,cts,mts}",
+    ...(usesUiFramework(config, "astro") ? ASTRO_GLOBS : []),
+    ...(usesUiFramework(config, "svelte") ? SVELTE_GLOBS : []),
+  ],
 };
 
 export const astroComponentsBundledAsModules: OverrideGlobSet = {
@@ -149,10 +154,13 @@ export const astroComponentsBundledAsModules: OverrideGlobSet = {
   globs: (config) => (usesUiFramework(config, "astro") ? ASTRO_GLOBS : []),
 };
 
-export const astroComponentsPascalCase: OverrideGlobSet = {
+export const uiFrameworkComponentsPascalCase: OverrideGlobSet = {
   description:
-    "Astro components when `uiFrameworks` includes `astro`, as components are conventionally named in PascalCase (eg `Layout.astro`), while pages stay in kebab-case since their names become URLs",
-  globs: (config) => (usesUiFramework(config, "astro") ? ASTRO_GLOBS : []),
+    "Astro components when `uiFrameworks` includes `astro`, and Svelte components when it includes `svelte`, as components are conventionally named in PascalCase (eg `Layout.astro` or `Button.svelte`), while Astro pages stay in kebab-case since their names become URLs, and SvelteKit route files have fixed lowercase names (eg `+page.svelte`)",
+  globs: (config) => [
+    ...(usesUiFramework(config, "astro") ? ASTRO_GLOBS : []),
+    ...(usesUiFramework(config, "svelte") ? SVELTE_GLOBS : []),
+  ],
 };
 
 export const testFiles: OverrideGlobSet = {

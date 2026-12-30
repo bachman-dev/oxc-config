@@ -15,4 +15,4 @@ export interface Admonishment {
   type: "caution" | "important" | "note" | "tip" | "warning";
 }
 
-export type UiFramework = "astro";
+export type UiFramework = "astro" | "svelte";
